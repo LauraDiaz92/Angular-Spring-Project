@@ -1,0 +1,54 @@
+<div class="container">
+  <label class="title">Préstamo</label>
+  
+  <form [formGroup]="loanForm">
+    <!-- Identificador -->
+    <mat-form-field>
+      <mat-label>Identificador</mat-label>
+      <input type="text" matInput formControlName="id" readonly>
+    </mat-form-field>
+
+    <!-- Cliente -->
+    <mat-form-field>
+      <mat-label>Nombre cliente...</mat-label>
+      <mat-select formControlName="clientId" required>
+        <mat-option *ngFor="let client of clients" [value]="client.id">
+          {{ client.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Juego -->
+    <mat-form-field>
+      <mat-label>Nombre juego...</mat-label>
+      <mat-select formControlName="gameId" required>
+        <mat-option *ngFor="let game of games" [value]="game.id">
+          {{ game.title }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Fechas -->
+    <div style="display: flex; gap: 16px;">
+      <mat-form-field style="flex:1">
+        <mat-label>Fecha inicio</mat-label>
+        <input matInput [matDatepicker]="pickerInicio" formControlName="fechaInicio">
+        <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+        <mat-datepicker #pickerInicio></mat-datepicker>
+      </mat-form-field>
+      
+      <mat-form-field style="flex:1">
+        <mat-label>Fecha fin</mat-label>
+        <input matInput [matDatepicker]="pickerFin" formControlName="fechaFin">
+        <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+        <mat-datepicker #pickerFin></mat-datepicker>
+      </mat-form-field>
+    </div>
+  </form>
+
+  <!-- Botones -->
+  <div class="buttons">
+    <button mat-stroked-button (click)="onClose()">Cerrar</button>
+    <button mat-flat-button color="primary" (click)="onSave()">Guardar</button>
+  </div>
+</div>

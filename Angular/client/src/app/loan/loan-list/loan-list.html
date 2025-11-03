@@ -1,0 +1,71 @@
+<div class="loan-list-container">
+  <!-- Barra de filtros -->
+  <div class="filters">
+        <mat-form-field>
+        <mat-label>Título</mat-label>
+        <input matInput type="text" [(ngModel)]="filterTitle">
+        </mat-form-field>
+        <mat-form-field>
+        <mat-label>Cliente</mat-label>
+        <input matInput type="text" [(ngModel)]="filterClient">
+        </mat-form-field>
+        <mat-form-field>
+        <mat-label>Fecha</mat-label>
+        <input matInput [matDatepicker]="picker" [(ngModel)]="filterDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <div class="buttons">
+            <button mat-stroked-button (click)="clearFilters()">Limpiar</button>
+            <button mat-stroked-button (click)="filterLoans()">Filtrar</button>
+        </div>
+          
+  </div>
+
+  <!-- Tabla de préstamos -->
+  <table mat-table [dataSource]="pagedLoans">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>Identificador</th>
+      <td mat-cell *matCellDef="let loan">{{ loan.id }}</td>
+    </ng-container>
+    <ng-container matColumnDef="game">
+      <th mat-header-cell *matHeaderCellDef>Nombre del juego</th>
+      <td mat-cell *matCellDef="let loan">{{ loan.game.title }}</td>
+    </ng-container>
+    <ng-container matColumnDef="client">
+      <th mat-header-cell *matHeaderCellDef>Nombre del cliente</th>
+      <td mat-cell *matCellDef="let loan">{{ loan.client.name }}</td>
+    </ng-container>
+    <ng-container matColumnDef="loanDate">
+      <th mat-header-cell *matHeaderCellDef>Fecha de préstamo</th>
+      <td mat-cell *matCellDef="let loan">{{ loan.loanDate | date: "dd/MM/yyyy" }}</td>
+    </ng-container>
+    <ng-container matColumnDef="returnDate">
+      <th mat-header-cell *matHeaderCellDef>Fecha de devolución</th>
+      <td mat-cell *matCellDef="let loan">{{ loan.returnDate | date: "dd/MM/yyyy" }}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let loan">
+        <button mat-icon-button (click)="deleteLoan(loan)">
+          <mat-icon>close</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <!-- Paginador -->
+  <mat-paginator [length]="filteredLoans.length"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[3, 5, 10]"
+                 (page)="onPage($event)">
+  </mat-paginator>
+
+  <button class="new-loan" mat-flat-button color="primary" (click)="createLoan()">
+    Nuevo préstamo
+  </button>
+</div>

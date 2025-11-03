@@ -1,0 +1,25 @@
+.loan-list-container {
+  margin: 32px auto;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #eee;
+
+  .filters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: flex-end;
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      margin-left: auto;
+    }
+  }
+  
+  .new-loan {
+    float: right;
+    margin-top: 40px;
+  }
+}
